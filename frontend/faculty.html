@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty | ITD110 Lab 3</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>EduGraph</h2>
+      <p>Neo4j Academic Management</p>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="index.html" class="nav-link">Students</a>
+      <a href="faculty.html" class="nav-link active">Faculty</a>
+      <a href="course.html" class="nav-link">Courses</a>
+       
+    </aside>
+
+    <main class="main">
+      <h1 class="page-title">Faculty</h1>
+      <p class="page-subtitle">Manage faculty members and teaching assignments.</p>
+
+      <section class="card">
+        <h3 id="facultyFormTitle">Add Faculty</h3>
+        <form id="facultyForm" class="form-grid">
+          <input type="hidden" id="facultyId" />
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="facultyName" required />
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="facultyEmail" required />
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <input type="text" id="department" required />
+          </div>
+
+          <div class="form-group">
+            <label>Teaching Course</label>
+            <select id="facultyCourseId" required></select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="resetFacultyForm()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Faculty</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>Faculty List</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Teaching Course</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="facultyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/faculty.js"></script>
+</body>
+</html>

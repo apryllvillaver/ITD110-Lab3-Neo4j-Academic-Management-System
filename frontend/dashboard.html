@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | ITD110 Lab 3</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>EduGraph</h2>
+      <p>Neo4j Academic Management</p>
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="index.html" class="nav-link">Students</a>
+      <a href="faculty.html" class="nav-link">Faculty</a>
+      <a href="course.html" class="nav-link">Courses</a>
+    </aside>
+
+    <main class="main">
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Overview of academic records and system statistics.</p>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">Total Students</p>
+          <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Total Faculty</p>
+          <h2 id="totalFaculty">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Total Courses</p>
+          <h2 id="totalCourses">0</h2>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <h3>System Overview</h3>
+          <canvas id="overviewChart"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Student Status Distribution</h3>
+          <canvas id="statusChart"></canvas>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="card">
+          <h3>Course Enrollment Count</h3>
+          <canvas id="courseEnrollmentChart"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Quick Summary</h3>
+          <div class="summary-box">
+            <div class="summary-item">
+              <span class="summary-title">Most Enrolled Course</span>
+              <strong id="topCourse">-</strong>
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-title">Regular Students</span>
+              <strong id="regularCount">0</strong>
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-title">Irregular Students</span>
+              <strong id="irregularCount">0</strong>
+            </div>
+
+            <div class="summary-item">
+              <span class="summary-title">Faculty with Assignments</span>
+              <strong id="facultyAssigned">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Neo4j Database Visualization</h3>
+        <p class="graph-intro">
+          This section presents a visual representation of the academic data stored in the Neo4j database, showing how students, faculty members, and courses are connected within the system.
+        </p>
+
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot dot-student"></span> Student</span>
+          <span class="legend-item"><span class="legend-dot dot-course"></span> Course</span>
+          <span class="legend-item"><span class="legend-dot dot-faculty"></span> Faculty</span>
+        </div>
+
+        <div id="graphNetwork" class="graph-box"></div>
+
+        <p class="graph-note">
+          The visualization helps users understand how records are linked across the academic management system.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

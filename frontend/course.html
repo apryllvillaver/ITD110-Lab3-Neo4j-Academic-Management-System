@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | ITD110 Lab 3</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>EduGraph</h2>
+      <p>Neo4j Academic Management</p>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="index.html" class="nav-link">Students</a>
+      <a href="faculty.html" class="nav-link">Faculty</a>
+      <a href="course.html" class="nav-link active">Courses</a>
+    </aside>
+
+    <main class="main">
+      <h1 class="page-title">Courses</h1>
+      <p class="page-subtitle">Manage courses and view academic assignments.</p>
+
+      <section class="card">
+        <h3 id="courseFormTitle">Add Course</h3>
+        <form id="courseForm" class="form-grid">
+          <input type="hidden" id="courseHiddenId" />
+
+          <div class="form-group">
+            <label>Course Code</label>
+            <input type="text" id="courseCode" required />
+          </div>
+
+          <div class="form-group">
+            <label>Course Name</label>
+            <input type="text" id="courseName" required />
+          </div>
+
+          <div class="form-group full">
+            <label>Units</label>
+            <input type="number" id="units" min="1" required />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="resetCourseForm()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Course</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>Course List</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course Name</th>
+                <th>Units</th>
+                <th>Enrolled Students</th>
+                <th>Teaching Faculty</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courseTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/course.js"></script>
+</body>
+</html>
